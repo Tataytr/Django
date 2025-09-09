@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch the Falling Items Game</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #2c3e50, #3498db);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #basket {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 50px;
+      background: #e67e22;
+      border-radius: 10px;
+    }
+
+    .item {
+      position: absolute;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      background: yellow;
+      border-radius: 50%;
+    }
+
+    #scoreBoard {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 20px;
+    }
+
+    #gameOver {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 30px;
+      display: none;
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="gameArea">
+    <div id="basket"></div>
+    <div id="scoreBoard">Score: 0 | Missed: 0</div>
+    <div id="gameOver">Game Over <br> <button onclick="restartGame()">Restart</button></div>
+  </div>
+
+  <script>
+    const gameArea = document.getElementById("gameArea");
+    const basket = document.getElementById("basket");
+    const scoreBoard = document.getElementById("scoreBoard");
+    const gameOverScreen = document.getElementById("gameOver");
+
+    let basketX = window.innerWidth / 2 - 50;
+    let score = 0;
+    let missed = 0;
+    let gameRunning = true;
+
+    document.addEventListener("keydown", (e) => {
+      if (!gameRunning) return;
+      if (e.key === "ArrowLeft" && basketX > 0) {
+        basketX -= 30;
+      } else if (e.key === "ArrowRight" && basketX < window.innerWidth - 100) {
+        basketX += 30;
+      }
+      basket.style.left = basketX + "px";
+    });
+
+    function createItem() {
+      if (!gameRunning) return;
+      const item = document.createElement("div");
+      item.classList.add("item");
+      item.style.left = Math.random() * (window.innerWidth - 40) + "px";
+      gameArea.appendChild(item);
+
+      let itemY = 0;
+      let fall = setInterval(() => {
+        if (!gameRunning) {
+          clearInterval(fall);
+          item.remove();
+          return;
+        }
+        itemY += 5;
+        item.style.top = itemY + "px";
+
+        // Collision detection
+        const basketRect = basket.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
+
+        if (
+          itemRect.bottom >= basketRect.top &&
+          itemRect.left >= basketRect.left &&
+          itemRect.right <= basketRect.right
+        ) {
+          score++;
+          scoreBoard.textContent = `Score: ${score} | Missed: ${missed}`;
+          clearInterval(fall);
+          item.remove();
+        }
+
+        // Missed item
+        if (itemY > window.innerHeight) {
+          missed++;
+          scoreBoard.textContent = `Score: ${score} | Missed: ${missed}`;
+          clearInterval(fall);
+          item.remove();
+          if (missed >= 5) {
+            endGame();
+          }
+        }
+      }, 30);
+    }
+
+    function startGame() {
+      gameRunning = true;
+      score = 0;
+      missed = 0;
+      scoreBoard.textContent = `Score: 0 | Missed: 0`;
+      gameOverScreen.style.display = "none";
+
+      setInterval(createItem, 2000);
+    }
+
+    function endGame() {
+      gameRunning = false;
+      gameOverScreen.style.display = "block";
+    }
+
+    function restartGame() {
+      location.reload();
+    }
+
+    startGame();
+  </script>
+  
+</body>
+</html>

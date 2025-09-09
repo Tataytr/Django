@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{% static '/css/store.css' %}">
+    <title>Ecommerce</title>
+</head>
+<body>
+    <!--NAVIGATION  -->
+<nav>
+    <div class="logo">
+  David Store
+    </div>
+
+    <!-- second item inside of the nav -->
+
+    <ul>
+        <li><a href="{% url 'homepage' %}">store</a></li>
+        <li><a href="{% url 'signup' %}">signup</a></li>
+        <li><a href="{% url 'login' %}">login</a></li>
+        <li><a href="{% url 'cart' %}">Cart</a></li>
+    </ul>
+</nav>
+
+<!-- END OF NAVIGATION SECTION -->
+
+
+<section class="products">
+  {% block content %}
+    <div class="parent-grid">
+  
+        
+    {%  for product in products  %}  
+
+        <div class="product">
+       <img src="{{product.image.url}}" alt="">
+ <div class="product-details">
+
+            <h3>
+              &#8358;{{product.price}}
+            </h3>
+
+            <h2>
+                {{product.name}}
+            </h2>
+        </div>
+           <button  data-product="{{product.id}}" class="btn">AddToCart</button>
+
+        
+
+        </div>
+
+     {% endfor %}
+    </div>
+ {% endblock content %}
+
+   
+</section>
+
+<!-- THE END OF PRODUCT SECTION -->
+<footer>
+<div>Rolex stores</div>
+
+<div class="social-links">
+
+</div>
+
+</footer>
+
+
+<script src="{% static 'js/cart.js' %}"></script>
+
+</body>
+</html>

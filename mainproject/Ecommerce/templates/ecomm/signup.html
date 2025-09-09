@@ -1,0 +1,122 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+   <link rel="stylesheet" href="{% static 'css/signup.css' %}"> <!-- Move CSS to external file -->
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000; /* Black background */
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .signup-box {
+      background-color: #f7931a;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255, 165, 0, 0.5); /* Orange glow */
+      width: 100%;
+      max-width: 400px;
+      color: #fff;
+    }
+h1{
+     text-align: center;
+      color: white
+      ;
+      margin-bottom: 30px;
+}
+    h2 {
+      text-align: center;
+      color: white
+      ;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: white;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid orange;
+      border-radius: 10px;
+      background-color: #1B1B1B;
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #1B1B1B;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #ff9900;
+    }
+
+    .login-text {
+      text-align: center;
+      margin-top: 15px;
+      color: white;
+    }
+
+    .login-text a {
+      color: orange;
+      text-decoration: none;
+    }
+
+    .login-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-box">
+    <h1>Create an Account</h1>
+    <h2>Sign Up</h2>
+    <form action="{% url 'signup' %}" method="post">
+      {% csrf_token %} <!-- Add CSRF token -->
+      
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Create a password" required>
+
+      <button type="submit" class="submit-btn">Register</button>
+
+      <div class="login-text">
+        Already have an account? <a href="{% url 'login' %}">Log In</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
